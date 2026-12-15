@@ -1,0 +1,25 @@
+start: declaration* value
+declaration: NAME ":=" value
+?value: NUMBER -> number
+      | table
+      | "#{" expression "}"
+table: "table" "(" "[" [pair ("," pair)* ","?] "]" ")"
+pair: NAME "=" value
+?expression: operand
+           | operator expression expression -> binary
+?operand: NUMBER -> number
+        | NAME -> reference
+        | "#{" expression "}"
+operator: "+" -> add
+        | "-" -> subtract
+        | "*" -> multiply
+        | "/" -> divide
+        | "pow" -> power
+NUMBER: /[1-9][0-9]*/
+NAME: /[a-zA-Z]+/
+LINE_COMMENT: /\/\/[^\n]*/
+BLOCK_COMMENT: /\{\{!--(?s:.*?)--\}\}/
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
