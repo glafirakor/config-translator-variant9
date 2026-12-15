@@ -85,6 +85,11 @@ class EvaluationTests(unittest.TestCase):
                 with self.assertRaises(ConfigError):
                     evaluate(text)
 
+    def test_keyword_names(self):
+        """Имена из букв разрешены даже при совпадении с операцией."""
+        text = "table := 2 pow := 3 table([x=#{+ table pow}])"
+        self.assertEqual(evaluate(text), {"x": 5})
+
     def test_independent_documents(self):
         """Константы не переносятся между документами."""
         self.assertEqual(evaluate("a := 1 #{a}"), 1)

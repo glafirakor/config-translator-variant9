@@ -14,7 +14,7 @@ operator: "+" -> add
         | "-" -> subtract
         | "*" -> multiply
         | "/" -> divide
-        | "pow" -> power
+        | /pow(?![a-zA-Z0-9])/ -> power
 NUMBER: /[1-9][0-9]*/
 NAME: /[a-zA-Z]+/
 LINE_COMMENT: /\/\/[^\n]*/

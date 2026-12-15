@@ -10,7 +10,7 @@ class ConfigError(ValueError):
 
 
 GRAMMAR = Path(__file__).with_name("grammar.lark")
-PARSER = Lark.open(str(GRAMMAR), parser="lalr", propagate_positions=True,
+PARSER = Lark.open(str(GRAMMAR), parser="earley", propagate_positions=True,
                    maybe_placeholders=False)
 
 
